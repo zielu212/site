@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Tracker</title>
+</head>
+<body>
+<h2>Dodaj ćwiczenie</h2>
+
+<label>Ćwiczenie:</label><br>
+<input type="text" id="cwiczenie" value="Przysiad"><br>
+
+<label>Serie:</label><br>
+<input type="number" id="serie" value="4"><br>
+
+<label>Powtórzenia:</label><br>
+<input type="number" id="powtorzenia" value="10"><br>
+
+<label>Kg:</label><br>
+<input type="number" id="kg" value="100"><br><br>
+
+<button onclick="wyslij()">Wyślij do Excela</button>
+
+<h3>Wynik:</h3>
+<p id="wynik">Brak</p>
+
+<script>
+function wyslij() {
+    const data = {
+        cwiczenie: document.getElementById("cwiczenie").value,
+        serie: parseInt(document.getElementById("serie").value),
+        powtorzenia: parseInt(document.getElementById("powtorzenia").value),
+        kg: parseInt(document.getElementById("kg").value)
+    };
+
+    fetch("https://unexecrated-noble-superintellectually.ngrok-free.dev/dodaj", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(json => {
+        document.getElementById("wynik").innerText = "Suma kg: " + json.suma_kg;
+    })
+    .catch(err => {
+        document.getElementById("wynik").innerText = "Błąd: " + err;
+        console.error(err);
+    });
+}
+</script>
+</body>
+</html>
